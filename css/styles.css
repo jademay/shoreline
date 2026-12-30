@@ -700,8 +700,14 @@ html[data-contrast="high"] .footer-brand .logo-mark .mark-b { fill: #D9BEE8; }
 }
 .service-card h3 { margin-bottom: var(--space-1); }
 .service-card p { color: var(--color-ink-soft); }
+/* Pinned to the bottom of the card (margin-top: auto), so links line up
+   across a row however long each card's text is. align-self keeps the
+   link (and its focus outline) the width of its label rather than the
+   whole card; the min-height keeps a 44px touch target. */
 .service-card .card-link {
   margin-top: auto;
+  align-self: flex-start;
+  min-height: 44px;
   font-weight: 700;
   color: var(--color-accent-dark);
   text-decoration: none;
