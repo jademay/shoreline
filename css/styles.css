@@ -1,0 +1,1044 @@
+/* =========================================================================
+   Shoreline Vision and Mobility Services — Design System Stylesheet
+   Specialist Sensory Rehabilitation & Accessibility Consultancy
+   Mobile-first. Built to WCAG 2.2 AA as a baseline.
+   ========================================================================= */
+
+/* -------------------------------------------------------------------------
+   1. Reset
+   ------------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body, h1, h2, h3, h4, p, figure, blockquote, dl, dd, ul, ol { margin: 0; }
+ul[class], ol[class] { list-style: none; padding: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { min-height: 100vh; }
+img, picture, svg { display: block; max-width: 100%; }
+input, button, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { text-decoration-thickness: max(2px, 0.08em); text-underline-offset: 0.15em; }
+
+/* -------------------------------------------------------------------------
+   2. Design tokens
+   ------------------------------------------------------------------------- */
+:root {
+  /* ---- Brand tokens (Shoreline Vision and Mobility Services — navy / blue-violet / purple) ---- */
+  --colour-navy: #022660;
+  --colour-purple: #702B94;
+  --colour-blue-violet: #3B3F7E;
+
+  --colour-ink: #101828;
+  --colour-muted: #475467;
+
+  --colour-pale-blue: #EAF0F8;
+  --colour-pale-lavender: #F3ECF7;
+  --colour-off-white: #FDFDFD;
+  --colour-white: #FFFFFF;
+
+  --brand-gradient: linear-gradient(
+    135deg,
+    #022660 0%,
+    #3B3F7E 50%,
+    #702B94 100%
+  );
+
+  /* ---- Functional aliases used throughout the stylesheet ----
+     Colour — navy/blue-violet/purple, checked for AA contrast on --color-bg. */
+  --color-bg: var(--colour-off-white);
+  --color-surface: var(--colour-white);
+  --color-surface-alt: var(--colour-pale-blue);
+  --color-surface-alt-2: var(--colour-pale-lavender);
+  --color-ink: var(--colour-ink);         /* body text on light bg: ~15.7:1 */
+  --color-ink-soft: var(--colour-muted);  /* secondary text: ~7.2:1 */
+  --color-primary: var(--colour-navy);    /* deep navy: brand / nav / buttons — 14.5:1 on white */
+  --color-primary-dark: #011A45;          /* slightly deeper navy for dense/dark surfaces */
+  --color-primary-tint: var(--colour-pale-blue);
+  --color-accent: var(--colour-purple);   /* purple: secondary accent — 8.5:1 on white */
+  --color-accent-dark: #591F73;
+  --color-accent-tint: var(--colour-pale-lavender);
+  --color-blue-violet: var(--colour-blue-violet);
+  --color-border: #D7DCE8;
+  --color-border-strong: #6E7A9E;   /* meets 3:1 against white/off-white for form-control borders */
+  --color-focus: var(--colour-purple);        /* focus ring on light surfaces */
+  --color-focus-dark: #FFFFFF;                /* focus outline on dark/navy/purple surfaces */
+  --color-focus-dark-ring: #B98FD1;           /* additional outer ring on dark surfaces */
+  --color-success-bg: #E6F4EA;
+  --color-success-ink: #1E5A31;
+  --color-error-bg: #FBEAEA;
+  --color-error-ink: #8A2A2A;
+
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  --shadow-sm: 0 1px 3px rgba(2, 38, 96, 0.08), 0 1px 2px rgba(2, 38, 96, 0.10);
+  --shadow-md: 0 8px 24px rgba(2, 38, 96, 0.12);
+
+  --max-width: 74rem;
+  --text-scale: 1;
+
+  --duration-fast: 150ms;
+  --duration-med: 250ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { --enable-motion: 1; }
+}
+
+/* Text size control: applied via [data-text-size] on <html> */
+html[data-text-size="md"] { --text-scale: 1.125; }
+html[data-text-size="lg"] { --text-scale: 1.25; }
+
+/* High contrast mode: applied via [data-contrast="high"] on <html>
+   Headings/links/buttons all resolve through the same --color-primary /
+   --color-accent tokens as normal mode, so nothing needs a separate
+   override here beyond the tokens themselves — this avoids the old
+   specificity conflict that turned the hero heading black on navy. */
+html[data-contrast="high"] {
+  --color-bg: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F2F2F2;
+  --color-surface-alt-2: #F2F2F2;
+  --color-ink: #000000;
+  --color-ink-soft: #000000;
+  --color-primary: #00113A;
+  --color-primary-dark: #00113A;
+  --color-primary-tint: #E0E0E0;
+  --color-accent: #4A0E63;
+  --color-accent-dark: #33073F;
+  --color-accent-tint: #E9E9E9;
+  --color-border: #000000;
+  --color-border-strong: #000000;
+  --color-focus: #000000;
+}
+html[data-contrast="high"] a { text-decoration: underline; }
+html[data-contrast="high"] .btn { border-width: 2px; }
+/* In high-contrast mode, text/icons that sit directly on a navy or purple
+   surface stay pure white for maximum contrast rather than the brand tint. */
+html[data-contrast="high"] .hero-eyebrow,
+html[data-contrast="high"] .section--primary .eyebrow,
+html[data-contrast="high"] .section--gradient .eyebrow { color: #FFFFFF; }
+
+/* -------------------------------------------------------------------------
+   3. Base typography
+   ------------------------------------------------------------------------- */
+html {
+  font-size: calc(100% * var(--text-scale));
+  scroll-behavior: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:focus-within { scroll-behavior: smooth; }
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  line-height: 1.65;
+  font-size: 1.0625rem; /* ~17px base */
+  /* Last-resort wrapping safeguard, inherited by all text (headings,
+     paragraphs, list items, button labels, placeholder chips, dt/dd
+     terms...). It only ever activates when a single word genuinely
+     doesn't fit its container — e.g. a long qualification name at
+     enlarged text size on a very narrow/zoomed viewport — and is a
+     no-op everywhere else, so normal layouts are unaffected. Deliberately
+     `anywhere` rather than `break-all`, which would break words even
+     when there's no need to and make ordinary text harder to read. */
+  overflow-wrap: anywhere;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  color: var(--color-primary-dark);
+  line-height: 1.2;
+  font-weight: 700;
+}
+/* Headings on a navy/purple/gradient surface stay explicit white (see
+   .hero h1, .page-hero h1, .section--primary h2/h3 below) — deliberately
+   NOT overridden per-mode here, so high-contrast mode can never force a
+   dark-surface heading back to black the way the old build did. */
+
+h1 { font-size: clamp(2rem, 1.5rem + 2.2vw, 3.25rem); line-height: 1.12; }
+h2 { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem); margin-bottom: var(--space-4); }
+h3 { font-size: clamp(1.2rem, 1.05rem + 0.7vw, 1.5rem); margin-bottom: var(--space-3); }
+h4 { font-size: 1.125rem; margin-bottom: var(--space-2); }
+
+p { max-width: 68ch; }
+p + p { margin-top: var(--space-4); }
+.lede { font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.375rem); color: var(--color-ink-soft); }
+
+a {
+  color: var(--color-accent-dark);
+}
+a:hover { color: var(--color-accent); }
+main a:not(.btn) {
+  text-decoration-color: var(--color-border-strong);
+}
+
+.text-body-width { max-width: 68ch; }
+
+/* -------------------------------------------------------------------------
+   4. Accessibility helpers
+   ------------------------------------------------------------------------- */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -60px;
+  background: var(--color-primary-dark);
+  color: #FFFFFF;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-sm);
+  z-index: 1000;
+  font-weight: 600;
+  transition: top var(--duration-fast) ease;
+}
+.skip-link:focus {
+  top: var(--space-4);
+}
+
+/* Strong, consistent visible focus for every interactive element.
+   Default: a strong purple outline, for elements on light surfaces. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* On navy/purple/gradient surfaces a purple outline would disappear into
+   the background, so interactive elements there get a white outline with
+   an additional purple outer ring instead — visible against any of the
+   brand's dark surfaces, in both normal and high-contrast mode. */
+.hero :focus-visible,
+.page-hero :focus-visible,
+.section--primary :focus-visible,
+.section--gradient :focus-visible,
+.utility-bar :focus-visible,
+.site-footer :focus-visible,
+.skip-link:focus-visible {
+  outline: 3px solid var(--color-focus-dark);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 8px var(--color-focus-dark-ring);
+  border-radius: 2px;
+}
+
+.placeholder {
+  background: var(--color-accent-tint);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.05em 0.5em;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--color-accent-dark);
+  white-space: normal;
+}
+html[data-contrast="high"] .placeholder { background: #ECECF5; color: #000; border-color: #000; }
+
+/* -------------------------------------------------------------------------
+   5. Layout
+   ------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-5);
+}
+
+.section {
+  padding-block: var(--space-8);
+}
+/* Pale blue and pale lavender alternate with the default off-white to
+   build hierarchy between sections without ever getting visually busy. */
+.section--alt {
+  background: var(--color-surface-alt);
+}
+.section--alt-2 {
+  background: var(--color-surface-alt-2);
+}
+.section--primary {
+  background: var(--color-primary);
+  color: #EDEFFB;
+}
+/* The navy-to-purple gradient is reserved for the site's most important
+   brand moments — the homepage hero and the recurring final call-to-action
+   — rather than every dark section, so it stays a distinctive signature. */
+.section--gradient {
+  background: var(--brand-gradient);
+  color: #EDEFFB;
+}
+.section--primary h2, .section--primary h3,
+.section--gradient h2, .section--gradient h3 { color: #FFFFFF; }
+.section--primary p, .section--gradient p { color: #D9DEF5; }
+.section--primary a:not(.btn), .section--gradient a:not(.btn) { color: #FFFFFF; }
+
+.section-intro {
+  max-width: 46rem;
+  margin-bottom: var(--space-7);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-6);
+}
+@media (min-width: 40em) {
+  .grid--2 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 56em) {
+  .grid--3 { grid-template-columns: repeat(3, 1fr); }
+  .grid--4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 72em) {
+  .grid--4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+.stack { display: flex; flex-direction: column; gap: var(--space-4); }
+.cluster { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+
+/* Grid/flex items default to min-width:auto, which is their content's
+   min-content size — for a card, panel or button that can mean the width
+   of its single longest word or label, which is enough to force the
+   whole track/row wider than its container at narrow widths + enlarged
+   text ("grid/flex blowout"). Letting them shrink to 0 allows the
+   normal text-wrapping rules to take over instead. */
+.grid > *,
+.two-col > *,
+.audience-split > *,
+.btn-group > *,
+.stack > *,
+.utility-contact > *,
+.text-controls > *,
+.site-footer .container > *,
+.radio-option > *,
+.step-card > *,
+.logo > * {
+  min-width: 0;
+}
+
+/* -------------------------------------------------------------------------
+   6. Buttons
+   ------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  flex-wrap: wrap;      /* lets an icon + label (e.g. the nav toggle) drop onto two lines rather than force the button wider than its container */
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 3rem;
+  min-width: 0;         /* a flex/grid item's default min-width:auto would otherwise stop the label wrapping and force overflow */
+  max-width: 100%;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 1rem;
+  border: 2px solid transparent;
+  text-decoration: none;
+  white-space: normal;  /* labels wrap instead of imposing a single-line minimum width */
+  line-height: 1.3;
+  transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+}
+/* Solid purple — the site's principal call-to-action colour. Always a flat
+   fill, never the gradient, so button text is never read over a busy
+   background (per brand guidance). */
+.btn-primary {
+  background: var(--color-accent);
+  color: #FFFFFF;
+  border-color: var(--color-accent);
+}
+.btn-primary:hover { background: var(--color-accent-dark); border-color: var(--color-accent-dark); color: #fff; }
+.btn-primary:active { background: #3F1554; border-color: #3F1554; }
+.hero .btn-primary, .page-hero .btn-primary, .section--gradient .btn-primary {
+  box-shadow: 0 1px 3px rgba(1, 8, 26, 0.4);
+}
+.btn-secondary {
+  background: transparent;
+  color: #FFFFFF;
+  border-color: currentColor;
+}
+.section:not(.section--primary):not(.section--gradient) .btn-secondary,
+header .btn-secondary {
+  color: var(--color-primary-dark);
+}
+.btn-secondary:hover {
+  background: rgba(2, 38, 96, 0.08);
+}
+.btn-secondary:active {
+  background: rgba(2, 38, 96, 0.16);
+}
+.section--primary .btn-secondary:hover,
+.section--gradient .btn-secondary:hover {
+  background: rgba(255,255,255,0.16);
+}
+.section--primary .btn-secondary:active,
+.section--gradient .btn-secondary:active {
+  background: rgba(255,255,255,0.26);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--color-primary-dark);
+  border-color: var(--color-border-strong);
+}
+.btn-ghost:hover { background: var(--color-primary-tint); border-color: var(--color-primary); }
+.btn-ghost:active { background: #DCE4F5; }
+.btn-block { width: 100%; }
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+/* -------------------------------------------------------------------------
+   7. Utility bar + Header + Navigation
+   ------------------------------------------------------------------------- */
+.utility-bar {
+  background: var(--color-primary-dark);
+  color: #DCE1F5;
+  font-size: 0.875rem;
+}
+.utility-bar .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  padding-block: var(--space-2);
+}
+.utility-bar a { color: #FFFFFF; }
+.utility-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+}
+.text-controls {
+  display: flex;
+  flex-wrap: wrap;     /* lets A / A+ / A++ drop onto their own line at narrow widths + enlarged text, instead of forcing the row wider than its container */
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+}
+.text-controls span { font-weight: 600; }
+.text-controls button,
+.contrast-toggle {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.5);
+  color: #FFFFFF;
+  border-radius: var(--radius-sm);
+  min-height: 2.25rem;
+  min-width: 2.25rem;
+  max-width: 100%;
+  padding: 0 var(--space-2);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.text-controls button:hover, .contrast-toggle:hover { background: rgba(255,255,255,0.15); }
+.text-controls button[aria-pressed="true"],
+.contrast-toggle[aria-pressed="true"] {
+  background: #FFFFFF;
+  color: var(--color-primary-dark);
+  border-color: #FFFFFF;
+}
+
+.site-header {
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;             /* the open mobile panel wraps to its own row instead of squeezing the row and overflowing */
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--space-3);
+  gap: var(--space-4);
+  max-width: 100%;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-decoration: none;
+  color: var(--color-primary-dark);
+  min-width: 0;                /* allow the wordmark to shrink/wrap rather than push the toggle off-screen */
+}
+.logo:hover { color: var(--color-primary-dark); }
+.logo-mark { flex-shrink: 0; }
+.logo-mark .mark-a { fill: var(--color-primary); }
+.logo-mark .mark-b { fill: var(--color-accent); }
+html[data-contrast="high"] .logo-mark .mark-a { fill: var(--color-ink); }
+/* Use the full-strength brand purple here (not the darkened HC accent
+   token) so the two circles stay visually distinct rather than both
+   reading as near-black. */
+html[data-contrast="high"] .logo-mark .mark-b { fill: var(--colour-purple); }
+.footer-brand .logo-mark .mark-a { fill: #C9D0F0; }
+.footer-brand .logo-mark .mark-b { fill: var(--color-accent); }
+/* High-contrast mode makes --color-ink/--color-accent-dark very dark, which
+   would otherwise vanish against the footer's dark navy background — keep
+   the footer mark light regardless of mode. */
+html[data-contrast="high"] .footer-brand .logo-mark .mark-a { fill: #FFFFFF; }
+html[data-contrast="high"] .footer-brand .logo-mark .mark-b { fill: #D9BEE8; }
+
+.logo-text {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.15;
+}
+.logo-text small {
+  display: block;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+  white-space: normal;
+}
+/* Below ~375px there isn't room to show the descriptor at a legible size
+   without it wrapping awkwardly — hide it rather than shrink it further,
+   so the wordmark itself always stays clear and legible. */
+@media (max-width: 374px) {
+  .logo-text small { display: none; }
+}
+
+.nav-toggle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  background: transparent;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  min-height: 3rem;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0 var(--space-4);
+  font-weight: 700;
+  white-space: normal;
+}
+.nav-toggle:hover { background: var(--color-primary-tint); }
+
+.primary-nav {
+  display: none;
+  flex-direction: column;
+  gap: var(--space-1);
+  border-top: 1px solid var(--color-border);
+  padding-block: var(--space-4);
+  flex-basis: 100%;   /* forces the panel onto its own row under logo + toggle */
+  width: 100%;
+  max-width: 100%;
+}
+.primary-nav.is-open { display: flex; }
+
+.nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.nav-links a {
+  display: flex;
+  align-items: center;
+  padding: var(--space-3) var(--space-2);
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  min-height: 3rem;
+}
+.nav-links a:hover { background: var(--color-primary-tint); }
+.nav-links a[aria-current="page"] {
+  color: var(--color-accent-dark);
+  position: relative;
+}
+.nav-links a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: var(--space-2);
+  right: var(--space-2);
+  bottom: 0.4rem;
+  height: 3px;
+  background: var(--brand-gradient);
+  border-radius: 2px;
+}
+.nav-cta { margin-top: var(--space-2); }
+
+@media (min-width: 64em) {
+  .nav-toggle { display: none; }
+  .primary-nav {
+    display: flex !important;
+    flex-direction: row;
+    align-items: center;
+    border-top: none;
+    padding-block: 0;
+    flex-basis: auto;
+    width: auto;
+    gap: var(--space-6);
+  }
+  .nav-links { flex-direction: row; gap: var(--space-1); }
+  .nav-links a { min-height: auto; padding: var(--space-2) var(--space-3); }
+  .nav-cta { margin-top: 0; }
+}
+
+/* -------------------------------------------------------------------------
+   8. Hero
+   ------------------------------------------------------------------------- */
+/* The homepage hero is the site's single biggest brand moment, so it's
+   the one place the full navy-to-purple gradient is used as a background. */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--brand-gradient);
+  color: #FFFFFF;
+}
+.hero .container {
+  padding-block: var(--space-9) var(--space-8);
+  position: relative;
+  z-index: 1;
+}
+.hero-eyebrow {
+  display: inline-block;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  color: #E7D9F5;
+  margin-bottom: var(--space-4);
+}
+.hero h1 { color: #FFFFFF; max-width: 20ch; }
+.hero .lede {
+  color: #DEE3F9;
+  margin-top: var(--space-5);
+  max-width: 42ch;
+}
+.hero-actions {
+  margin-top: var(--space-7);
+}
+.hero-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.9;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-decor circle { transition: none; }
+}
+
+/* Sub-page banners stay solid navy — the gradient is reserved for the
+   homepage hero and the closing call-to-action, so it keeps its impact. */
+.page-hero {
+  background: var(--color-primary);
+  color: #FFFFFF;
+}
+.page-hero .container { padding-block: var(--space-8) var(--space-7); }
+.page-hero h1 { color: #FFFFFF; max-width: 24ch; }
+.page-hero .lede { color: #DEE3F9; margin-top: var(--space-4); max-width: 50ch; }
+
+/* -------------------------------------------------------------------------
+   9. Cards
+   ------------------------------------------------------------------------- */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  height: 100%;
+  min-width: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  transition: box-shadow var(--duration-med) ease, border-color var(--duration-med) ease;
+}
+.service-card:hover,
+.service-card:focus-within {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-md);
+}
+.service-card .icon {
+  color: var(--color-accent-dark);
+  margin-bottom: var(--space-2);
+}
+.service-card h3 { margin-bottom: var(--space-1); }
+.service-card p { color: var(--color-ink-soft); }
+.service-card .card-link {
+  margin-top: auto;
+  font-weight: 700;
+  color: var(--color-accent-dark);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.service-card .card-link:hover { color: var(--color-accent); }
+/* The arrow is a real aria-hidden element, not ::after content — CSS
+   generated content is included in the computed accessible name by
+   current browsers, which would otherwise announce a stray "→". */
+.service-card .card-link .card-link-arrow {
+  display: inline-block;
+  transition: transform var(--duration-fast) ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .service-card .card-link:hover .card-link-arrow { transform: translateX(3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-card { transition: none; }
+}
+
+.goal-card {
+  background: var(--color-surface);
+  border-left: 4px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  padding: var(--space-5);
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--color-primary-dark);
+}
+
+.step-card {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+.step-number {
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--color-primary-tint);
+  color: var(--color-primary-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.section--primary .step-number { background: rgba(255,255,255,0.14); color: #fff; }
+
+/* -------------------------------------------------------------------------
+   10. Lists with check / bullet marks
+   ------------------------------------------------------------------------- */
+.check-list li {
+  position: relative;
+  padding-left: 1.9rem;
+  margin-bottom: var(--space-3);
+}
+.check-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.35em;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 4px;
+  background: var(--color-primary-tint);
+  border: 1px solid var(--color-border-strong);
+}
+.check-list li::after {
+  content: "";
+  position: absolute;
+  left: 0.28rem;
+  top: 0.58em;
+  width: 0.55rem;
+  height: 0.32rem;
+  border-left: 2px solid var(--color-primary-dark);
+  border-bottom: 2px solid var(--color-primary-dark);
+  transform: rotate(-45deg);
+}
+
+/* -------------------------------------------------------------------------
+   11. Callout / panel
+   ------------------------------------------------------------------------- */
+.panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  min-width: 0;
+}
+.panel--tint {
+  background: var(--color-primary-tint);
+  border-color: transparent;
+}
+
+.pricing-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  min-width: 0;
+}
+.pricing-card .price {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  color: var(--color-accent-dark);
+  margin: var(--space-3) 0;
+}
+
+/* -------------------------------------------------------------------------
+   12. FAQ (native disclosure)
+   ------------------------------------------------------------------------- */
+.faq-item {
+  border-bottom: 1px solid var(--color-border);
+  padding-block: var(--space-4);
+}
+.faq-item summary {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-2) 0;
+  color: var(--color-primary-dark);
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+/* The +/− marker is generated on an aria-hidden child span, not directly
+   on <summary>::after — CSS generated content is included in the
+   computed accessible name, which would otherwise announce a confusing
+   "+" (or "−" once open) after every question. */
+.faq-item summary .faq-icon {
+  flex-shrink: 0;
+}
+.faq-item summary .faq-icon::after {
+  content: "+";
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--color-accent-dark);
+}
+.faq-item[open] summary .faq-icon::after { content: "–"; }
+.faq-item p { margin-top: var(--space-3); color: var(--color-ink-soft); }
+
+/* -------------------------------------------------------------------------
+   13. Forms
+   ------------------------------------------------------------------------- */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+.form-field label,
+.form-field legend {
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  font-family: var(--font-sans);
+  padding: 0;
+}
+.form-hint {
+  color: var(--color-ink-soft);
+  font-size: 0.9rem;
+}
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea,
+select {
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  min-height: 3rem;
+  width: 100%;
+  max-width: 34rem;
+}
+textarea { min-height: 9rem; max-width: 100%; }
+input:focus, textarea:focus, select:focus { border-color: var(--color-primary); }
+
+fieldset {
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  margin: 0 0 var(--space-5);
+}
+.radio-group { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-2); }
+.radio-option { display: flex; align-items: flex-start; gap: var(--space-3); }
+.radio-option input { width: 1.4rem; height: 1.4rem; margin-top: 0.15rem; flex-shrink: 0; }
+.radio-option label { font-weight: 500; color: var(--color-ink); }
+
+.required-flag { color: var(--color-accent-dark); font-weight: 700; }
+
+.field-error {
+  color: var(--color-error-ink);
+  background: var(--color-error-bg);
+  border-left: 4px solid var(--color-error-ink);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: none;
+}
+.form-field.has-error input,
+.form-field.has-error textarea,
+.form-field.has-error select {
+  border-color: var(--color-error-ink);
+}
+.form-field.has-error .field-error,
+fieldset.has-error .field-error { display: block; }
+/* The contact-reason group is a <fieldset>, not a .form-field wrapper,
+   so it needs its own rule to get the same visible red-border treatment
+   as an invalid text input. */
+fieldset.has-error { border-color: var(--color-error-ink); }
+
+.error-summary {
+  background: var(--color-error-bg);
+  border: 2px solid var(--color-error-ink);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  margin-bottom: var(--space-6);
+  display: none;
+}
+.error-summary.is-visible { display: block; }
+.error-summary h2 { color: var(--color-error-ink); font-size: 1.15rem; margin-bottom: var(--space-3); }
+.error-summary ul { display: flex; flex-direction: column; gap: var(--space-2); }
+.error-summary a { color: var(--color-error-ink); font-weight: 700; }
+
+.form-success {
+  background: var(--color-success-bg);
+  border: 2px solid var(--color-success-ink);
+  color: var(--color-success-ink);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  margin-bottom: var(--space-6);
+  display: none;
+  font-weight: 600;
+}
+.form-success.is-visible { display: block; }
+
+/* -------------------------------------------------------------------------
+   14. Footer
+   ------------------------------------------------------------------------- */
+.site-footer {
+  background: var(--color-primary-dark);
+  color: #DCE1F5;
+}
+.site-footer .container {
+  padding-block: var(--space-8) var(--space-6);
+  display: grid;
+  gap: var(--space-7);
+}
+@media (min-width: 48em) {
+  .site-footer .container { grid-template-columns: 1.3fr 1fr 1fr; }
+}
+.site-footer h2, .site-footer h3 { color: #FFFFFF; font-size: 1.05rem; }
+.site-footer a { color: #FFFFFF; }
+.site-footer p { color: #C2CAE9; }
+.footer-brand p { max-width: 32ch; }
+.site-footer .logo-text small { color: #B7BEDE; }
+.footer-links { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-3); }
+.footer-links a { text-decoration: none; font-weight: 500; }
+.footer-links a:hover { text-decoration: underline; }
+.footer-links a:focus-visible { text-decoration: underline; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.18);
+}
+.footer-bottom .container {
+  padding-block: var(--space-5);
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  font-size: 0.875rem;
+  color: #B7BEDE;
+}
+.footer-bottom p { max-width: none; }
+
+/* -------------------------------------------------------------------------
+   15. Misc
+   ------------------------------------------------------------------------- */
+.eyebrow {
+  display: inline-block;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  color: var(--color-accent-dark);
+  margin-bottom: var(--space-3);
+}
+/* On a navy/purple/gradient section, the dark-purple eyebrow colour used on
+   light sections would be too low-contrast — lighten it there instead. */
+.section--primary .eyebrow, .section--gradient .eyebrow { color: #E7D9F5; }
+hr.divider {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin-block: var(--space-7);
+}
+.audience-split {
+  display: grid;
+  gap: var(--space-6);
+}
+@media (min-width: 56em) {
+  .audience-split { grid-template-columns: 1fr 1fr; }
+}
+.audience-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-7);
+}
+.audience-card .btn { margin-top: var(--space-5); }
+
+.two-col {
+  display: grid;
+  gap: var(--space-7);
+  align-items: start;
+}
+@media (min-width: 56em) {
+  .two-col { grid-template-columns: 1fr 1fr; }
+  .two-col.two-col--wide-first { grid-template-columns: 1.4fr 1fr; }
+}
+
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 32rem; }
+th, td {
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+th { font-family: var(--font-serif); color: var(--color-primary-dark); }
+
+@media print {
+  .site-header, .site-footer, .utility-bar, .hero-decor { display: none; }
+}
