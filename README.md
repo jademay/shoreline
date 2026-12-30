@@ -158,7 +158,6 @@ zooming a browser window or a phone on its own — including the required
 **Contact details** (appears in the utility bar area is not shown, but in
 every page footer + contact page):
 - Telephone number
-- Email address
 - Confirmation of session locations (home visits / community / remote)
 
 **About page — practitioner details** (nothing has been invented):
