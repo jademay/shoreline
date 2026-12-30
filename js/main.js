@@ -160,7 +160,7 @@
     var form = document.getElementById("contact-form");
     if (!form) return;
 
-    var FORM_ENDPOINT = "REPLACE_WITH_YOUR_FORM_ENDPOINT"; // e.g. "https://formspree.io/f/xxxxxxxx"
+    var FORM_ENDPOINT = "https://formspree.io/f/xyejvkyk";
 
     var errorSummary = document.getElementById("form-error-summary");
     var errorList = document.getElementById("form-error-list");
@@ -302,6 +302,15 @@
       if (statusRegion) statusRegion.textContent = isBusy ? "Sending your message…" : "";
     }
 
+    // Label the email subject with who the enquiry is from, so enquiries
+    // can be sorted at a glance (Formspree reads the "_subject" field).
+    function buildFormData() {
+      var data = new FormData(form);
+      var reason = data.get("contact-reason");
+      data.set("_subject", "New website enquiry" + (reason ? " – " + reason : ""));
+      return data;
+    }
+
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       if (isSubmitting) return; // guards against a near-simultaneous second submit event
@@ -326,7 +335,7 @@
       fetch(FORM_ENDPOINT, {
         method: "POST",
         headers: { Accept: "application/json" },
-        body: new FormData(form)
+        body: buildFormData()
       }).then(function (response) {
         setBusy(false);
         if (response.ok) {

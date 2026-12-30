@@ -177,8 +177,7 @@ organisations and services pages are structural placeholders only — replace
 with real figures (or remove the specific figures and keep the "tailored
 pricing" framing) before launch.
 
-**Contact form delivery (the one thing still required to make the form
-actually work):** the form is fully built — validation, error handling,
+**Contact form delivery (connected to Formspree, `https://formspree.io/f/xyejvkyk`, delivering to hello@):** the form is fully built — validation, error handling,
 busy state, success/failure messaging — and posts to a configurable
 endpoint using the same JSON API that Formspree and equivalent services
 use. But `FORM_ENDPOINT` in `js/main.js` is deliberately left as a
